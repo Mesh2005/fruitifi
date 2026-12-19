@@ -414,6 +414,32 @@ textarea{min-height:120px;resize:vertical}
  .map iframe{height:300px}.map .mapcard{position:static;max-width:none;border-radius:0;box-shadow:none}
 }
 @media(max-width:520px){.steps,.enjoys,.dist{grid-template-columns:1fr}.badge2{flex:1 1 100%}}
+/* ===================== ANIMATIONS ===================== */
+/* 1. word-by-word hero headline */
+.hs .txt>h2,.hs .txt>.hl{opacity:1;transform:none;transition:none}
+.hs .w{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.45em);transition:opacity .7s var(--ease),filter .7s var(--ease),transform .7s var(--ease)}
+.hs.on .w{opacity:1;filter:blur(0);transform:none;transition-delay:var(--d)}
+/* 3. colour wipe between slides (curved edge sweeping in) */
+.hs{opacity:1;visibility:hidden;clip-path:circle(0% at var(--ox,100%) 50%);transition:none}
+.hs.on{visibility:visible;z-index:2;clip-path:circle(150% at var(--ox,100%) 50%);transition:clip-path 1.05s cubic-bezier(.7,0,.2,1)}
+.hs.was{visibility:visible;z-index:1;clip-path:circle(150% at 50% 50%)}
+/* 4. scroll progress bar */
+.progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:90;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--mango),var(--tam),var(--pine),var(--wood));box-shadow:0 1px 6px rgba(0,0,0,.15)}
+/* 7. magnetic buttons + sheen */
+.btn,.hbtn{position:relative;overflow:hidden;isolation:isolate;transform:translate(var(--mx,0),var(--my,0));transition:background .4s,color .4s,box-shadow .2s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.btn:hover,.hbtn:hover{transform:translate(var(--mx,0),calc(var(--my,0px) - 2px))}
+.btn::after,.hbtn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:60%;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-160%) skewX(-18deg)}
+.btn:hover::after,.hbtn:hover::after{transform:translateX(260%) skewX(-18deg);transition:transform .8s ease}
+/* 10. smooth page transitions */
+.pg-out{animation:pgOut .2s ease forwards}
+.pg-in{animation:pgIn .55s var(--ease)}
+@keyframes pgOut{to{opacity:0;transform:translateY(-10px)}}
+@keyframes pgIn{from{opacity:0;transform:translateY(18px)}}
+/* 11. gliding nav highlight */
+.side nav{position:relative}
+.side nav a{position:relative;z-index:1;transition:background .2s,color .3s,text-shadow .3s}
+.side nav a[aria-current="page"]{background:transparent;box-shadow:none}
+.navpill{position:absolute;top:0;left:0;height:100%;border-radius:99px;background:#fff;box-shadow:0 6px 16px rgba(90,30,70,.2);z-index:0;pointer-events:none;opacity:0;transition:transform .5s cubic-bezier(.65,.05,.25,1.15),width .5s cubic-bezier(.65,.05,.25,1.15),opacity .3s}
 /* white panel runs to the right edge of the window (as in the sketch) */
 html,body{overflow-x:clip}
 :root{--bleed:calc(max(0px,(var(--vw,100vw) - 1220px) / 2) + 20px);--extra:max(0px,var(--bleed) - 260px)}
@@ -469,10 +495,11 @@ html,body{overflow-x:clip}
 <use href="#mango" x="335" y="285" width="100" height="100" transform="rotate(10 385 335)"/>
 </pattern></defs><rect width="100%" height="100%" fill="url(#fp)" stroke="none"/></svg></div>
 
+<div class="progress" id="progress" aria-hidden="true"></div>
 <div class="page">
 <header class="side">
 <a class="logo" href="#home" aria-label="Fruitifi home">fruit<span class="ldot">i</span>fi</a>
-<nav aria-label="Main"><a href="#home" data-nav="home">Home</a><a href="#products" data-nav="products">Products</a><a href="#nutrition" data-nav="nutrition">Nutrition Values</a><a href="#contact" data-nav="contact">Contact us</a></nav>
+<nav aria-label="Main"><a href="#home" data-nav="home">Home</a><a href="#products" data-nav="products">Products</a><a href="#nutrition" data-nav="nutrition">Nutrition Values</a><a href="#contact" data-nav="contact">Contact us</a><span class="navpill" id="navpill" aria-hidden="true"></span></nav>
 <div class="hright">
 <a class="phone" href="tel:+94743790010"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>+94 74 379 0010</a>
 <a class="btn white cta" href="#contact">Wholesale &amp; OEM</a>
@@ -771,6 +798,7 @@ function toggle(el,box){ // front/back pack toggle
 
 /* ---------- hero slider ---------- */
 var slider=document.getElementById("slider"),track=document.getElementById("track"),tabs=document.getElementById("tabs");
+function words(t,start,step){return t.split(" ").map(function(w,i){return '<span class="w" aria-hidden="true" style="--d:'+(start+i*step).toFixed(2)+'s">'+w+'</span>'}).join(" ")}
 var DUR=6000,timer=null,paused=false;
 slider.style.setProperty("--dur",DUR+"ms");
 var ARROW='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -778,7 +806,7 @@ F.forEach(function(x,i){
  var s=document.createElement("article");s.className="hs";s.id="slide-"+i;s.style.cssText="--bg:"+x.bg+";--o:"+x.o;
  s.setAttribute("role","tabpanel");s.setAttribute("aria-roledescription","slide");s.setAttribute("aria-label",(i+1)+" of "+F.length+": "+x.n);
  s.innerHTML='<span class="wm" aria-hidden="true">'+x.n+'</span>'+
- '<div class="txt"><span class="kicker">100% Natural fruit strips</span><h2>'+x.n+'</h2><p class="hl">'+x.h+'</p><p class="ds">'+x.d+'</p>'+
+ '<div class="txt"><span class="kicker">100% Natural fruit strips</span><h2 aria-label="'+x.n+'">'+words(x.n,.15,.09)+'</h2><p class="hl" aria-label="'+x.h+'">'+words(x.h,.38,.06)+'</p><p class="ds">'+x.d+'</p>'+
  '<div class="ctas"><a class="hbtn solid" href="#products">Explore flavours '+ARROW+'</a><a class="hbtn ghost" href="#contact">Wholesale enquiry</a></div>'+
  '<ul class="chips"><li>20g · 75g pouches</li><li>10× fruit pulp</li><li>Made in Sri Lanka</li></ul></div>'+
  '<div class="pic"><span class="ring" aria-hidden="true"></span><div class="blob"><img src="'+img(x.k,"front")+'" alt="Fruitifi '+x.n.toLowerCase()+' fruit strips pouch"'+(i?' loading="lazy"':'')+'></div>'+
@@ -790,8 +818,13 @@ F.forEach(function(x,i){
  t.addEventListener("click",function(){go(i,true)});
  tabs.appendChild(t);
 });
+var wasT=null;
 function go(i){
+ var prev=cur,dir=i<0?0:(i>=F.length?100:(i<prev?0:100)); // wipe comes from the right going forward, from the left going back
  cur=(i+F.length)%F.length;
+ slider.style.setProperty("--ox",dir+"%");
+ var slides=track.querySelectorAll(".hs");
+ if(prev!==cur&&slides[prev]){slides.forEach(function(s){s.classList.remove("was")});slides[prev].classList.add("was");clearTimeout(wasT);wasT=setTimeout(function(){slides[prev].classList.remove("was")},1100)}
  var dark=F[cur].o!=="#ffffff";
  slider.classList.toggle("dark",dark);slider.style.setProperty("--ho",F[cur].o);theme(cur);
  track.querySelectorAll(".hs").forEach(function(s,j){s.classList.toggle("on",j===cur);s.setAttribute("aria-hidden",j!==cur);s.querySelectorAll("a").forEach(function(a){a.tabIndex=j===cur?0:-1})});
@@ -905,9 +938,12 @@ VIDEOS.forEach(function(v,i){
 /* ---------- routing + form ---------- */
 function route(){
  var r=location.hash.slice(1);if(!TITLES[r])r="home";
- ["home","products","nutrition","contact"].forEach(function(p){document.getElementById("p-"+p).hidden=(p!==r)});
+ var next=document.getElementById("p-"+r),curPg=document.querySelector('.panel>[id^="p-"]:not([hidden])');
+ function swap(){["home","products","nutrition","contact"].forEach(function(p){var el=document.getElementById("p-"+p);el.hidden=(p!==r);el.classList.remove("pg-out")});
+  window.scrollTo(0,0);if(curPg&&curPg!==next){next.classList.remove("pg-in");void next.offsetWidth;next.classList.add("pg-in")}movePill()}
+ if(curPg&&curPg!==next){curPg.classList.add("pg-out");setTimeout(swap,190)}else swap();
  document.querySelectorAll("[data-nav]").forEach(function(a){if(a.dataset.nav===r)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
- document.title=TITLES[r];theme(cur);schedule();window.scrollTo(0,0);
+ document.title=TITLES[r];theme(cur);schedule();movePill();
 }
 window.addEventListener("hashchange",route);
 var hdr=document.querySelector(".side");
@@ -918,6 +954,24 @@ document.getElementById("enq").addEventListener("submit",function(e){
  var body="Name: "+f.n.value+"\nContact: "+f.c.value+"\nEnquiry type: "+f.t.value+"\n\n"+f.m.value;
  location.href="mailto:sensenaturals@gmail.com?subject="+encodeURIComponent("Fruitifi "+f.t.value.toLowerCase()+" enquiry from "+f.n.value)+"&body="+encodeURIComponent(body);
 });
+/* ---------- scroll progress bar ---------- */
+var prog=document.getElementById("progress");
+function progress(){var h=document.documentElement.scrollHeight-innerHeight;prog.style.transform="scaleX("+(h>0?Math.min(1,scrollY/h):0)+")"}
+addEventListener("scroll",progress,{passive:true});addEventListener("resize",progress);
+
+/* ---------- magnetic buttons ---------- */
+if(matchMedia("(hover:hover) and (pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ document.addEventListener("pointermove",function(e){var b=e.target.closest&&e.target.closest(".btn,.hbtn");if(!b)return;var r=b.getBoundingClientRect();
+  b.style.setProperty("--mx",((e.clientX-r.left-r.width/2)*.18).toFixed(1)+"px");b.style.setProperty("--my",((e.clientY-r.top-r.height/2)*.3).toFixed(1)+"px")});
+ document.addEventListener("pointerout",function(e){var b=e.target.closest&&e.target.closest(".btn,.hbtn");if(b&&!b.contains(e.relatedTarget)){b.style.removeProperty("--mx");b.style.removeProperty("--my")}});
+}
+
+/* ---------- gliding nav highlight ---------- */
+var pill=document.getElementById("navpill");
+function movePill(){var a=document.querySelector('.side nav a[aria-current="page"]');if(!a){pill.style.opacity=0;return}
+ pill.style.width=a.offsetWidth+"px";pill.style.transform="translateX("+a.offsetLeft+"px)";pill.style.opacity=1}
+addEventListener("resize",movePill);if(document.fonts)document.fonts.ready.then(movePill);
+
 /* ---------- scroll reveal + counters ---------- */
 var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);if(e.target.dataset.count)count(e.target)}})},{threshold:.12,rootMargin:"0px 0px -30px 0px"}):null;
 if(io)document.querySelectorAll(".panel section:not(.hero)>:not(.why):not(.enjoys):not(.steps):not(.grid4):not(.features):not(.info):not(.dist):not(.stats):not(.badges):not(.contact):not(.videos):not(.cmpwrap), .card, .stat, .prod, .step, .enjoy, .fl, .features li, .info>div, .dist>div, .badge2, .video, .cmpwrap, .ccard, .contact form, .map").forEach(function(el){
