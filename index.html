@@ -684,7 +684,7 @@ html,body{overflow-x:clip}
 <section>
 <span class="eyebrow">Watch</span>
 <h2>Videos</h2>
-<p class="sub">See how Fruitifi strips are made and enjoyed.</p>
+<p class="sub">A short look at each flavour: what's inside, how it tastes and the pack sizes.</p>
 <div class="videos" id="videos"></div>
 </section>
 
@@ -783,10 +783,10 @@ var F=[
 ];
 /* Videos: put a file path or URL in src (e.g. "videos/making.mp4") and an optional poster image. Empty src shows a placeholder. */
 var VIDEOS=[
-{t:"Video 1",src:"",poster:""},
-{t:"Video 2",src:"",poster:""},
-{t:"Video 3",src:"",poster:""},
-{t:"Video 4",src:"",poster:""}
+{t:"Mango: golden, sweet, chewy",src:"videos/mango.mp4",poster:"videos/mango-poster.jpg"},
+{t:"Wood apple: Sri Lanka's tangy treasure",src:"videos/woodapple.mp4",poster:"videos/woodapple-poster.jpg"},
+{t:"Pineapple: tropical sunshine",src:"videos/pineapple.mp4",poster:"videos/pineapple-poster.jpg"},
+{t:"Tamarind: sweet, tangy and rich",src:"videos/tamarind.mp4",poster:"videos/tamarind-poster.jpg"}
 ];
 function img(k,side){return "assets/"+k+"-"+side+".webp"} // .jpg originals are kept in assets/ too
 var root=document.documentElement,cur=0;
@@ -840,8 +840,6 @@ function schedule(){clearTimeout(timer);var on=!paused&&(TITLES[location.hash.sl
  slider.classList.toggle("playing",on);if(on)timer=setTimeout(function(){go(cur+1)},DUR)}
 document.getElementById("prev").addEventListener("click",function(){go(cur-1)});
 document.getElementById("next").addEventListener("click",function(){go(cur+1)});
-slider.addEventListener("mouseenter",function(e){if(e.pointerType!=="touch"){paused=true;schedule()}});
-slider.addEventListener("mouseleave",function(){paused=false;schedule()});
 slider.addEventListener("focusin",function(e){if(e.target.matches(":focus-visible")){paused=true;schedule()}});
 slider.addEventListener("focusout",function(e){if(!slider.contains(e.relatedTarget)){paused=false;schedule()}});
 document.addEventListener("visibilitychange",function(){paused=document.hidden;schedule()});
@@ -933,7 +931,7 @@ F.forEach(function(x){
 var VC=["#f2c500","#8e3a8c","#d6246e","#f29a1f"];
 VIDEOS.forEach(function(v,i){
  var fig=document.createElement("figure");fig.className="video";fig.style.setProperty("--c",VC[i%4]);
- if(v.src){var vid=document.createElement("video");vid.controls=true;vid.preload="metadata";vid.src=v.src;if(v.poster)vid.poster=v.poster;fig.appendChild(vid)}
+ if(v.src){var vid=document.createElement("video");vid.controls=true;vid.preload="none";vid.playsInline=true;vid.src=v.src;if(v.poster)vid.poster=v.poster;fig.appendChild(vid)}
  else{fig.innerHTML='<div class="ph"><div><i></i>Coming soon</div></div>'}
  var cap=document.createElement("figcaption");cap.textContent=v.t;fig.appendChild(cap);
  document.getElementById("videos").appendChild(fig);
