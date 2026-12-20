@@ -120,6 +120,13 @@ img{display:block;max-width:100%}
 .pic .blob{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:10px solid rgba(255,255,255,.4);box-shadow:0 34px 70px rgba(0,0,0,.3)}
 .pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:transform 7s linear}
 .hs.on .pic img{transform:scale(1)}
+/* 3-second clip plays over the photo when a slide opens, then fades to the photo (same framing) */
+.pic .blob img{transform:none;transition:none}
+.pic .clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;background:color-mix(in srgb,var(--c,#fff) 30%,#fff)}
+/* the full flavour video, in a rounded 16:9 frame */
+.pic.vid{width:100%;max-width:680px;aspect-ratio:16/9}
+.pic.vid .blob{border-radius:28px;border-width:8px}
+@media(min-width:861px){.hs{grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr)}}
 .stamp{position:absolute;left:-14px;top:22px;width:116px;height:116px;border-radius:50%;background:#fff;color:#1b2a1f;display:grid;place-items:center;text-align:center;font:800 1.05rem/1 "Baloo 2",sans-serif;box-shadow:0 14px 30px rgba(0,0,0,.2);transform:rotate(-14deg)}
 .stamp b{display:block;font-size:1.9rem;color:var(--red)}
 .hnav{position:absolute;left:72px;right:56px;bottom:30px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -391,6 +398,11 @@ textarea{min-height:120px;resize:vertical}
 .cmp .dots{display:flex;gap:4px}
 .cmp .dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
 .cmp .dots i.f{background:var(--c)}
+.nutcmp tbody th{width:170px}.nutcmp tr.sub th{padding-left:30px;font-weight:700}
+.nutcmp td{font-variant-numeric:tabular-nums}
+.nutcmp .tbc{color:var(--muted);font-size:.85rem;font-style:italic}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.note{color:var(--muted);font-size:.9rem;margin:14px 4px 0}
 .cmp .sw{display:inline-block;width:18px;height:18px;border-radius:6px;background:var(--c);vertical-align:-3px;margin-right:6px}
 /* 13. distributors */
 .dist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
@@ -414,6 +426,20 @@ textarea{min-height:120px;resize:vertical}
  .map iframe{height:300px}.map .mapcard{position:static;max-width:none;border-radius:0;box-shadow:none}
 }
 @media(max-width:520px){.steps,.enjoys,.dist{grid-template-columns:1fr}.badge2{flex:1 1 100%}}
+/* ---------- social links + Instagram strip ---------- */
+.insta-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.insta-head .sub{margin:0}
+.insta{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.insta a,.insta span.t{position:relative;display:block;aspect-ratio:1;border-radius:20px;overflow:hidden;background:color-mix(in srgb,var(--c) 22%,#fff)}
+.insta img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.insta a::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,transparent 40%,color-mix(in srgb,var(--c) 85%,#000 10%));opacity:0;transition:opacity .35s}
+.insta a svg{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;fill:none;stroke:#fff;stroke-width:2;z-index:1;opacity:0;transform:scale(.6);transition:opacity .35s,transform .35s var(--ease)}
+.insta a:hover img{transform:scale(1.08)}.insta a:hover::after,.insta a:hover svg{opacity:1}.insta a:hover svg{transform:none}
+.socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.socials a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff;transition:background .25s,transform .25s}
+.socials a:hover{background:var(--pine);transform:translateY(-3px)}
+.socials svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:860px){.insta{grid-template-columns:repeat(3,1fr);gap:8px}.insta a,.insta span.t{border-radius:14px}}
 /* ===================== ANIMATIONS ===================== */
 /* 1. word-by-word hero headline */
 .hs .txt>h2,.hs .txt>.hl{opacity:1;transform:none;transition:none}
@@ -476,6 +502,37 @@ html,body{overflow-x:clip}
  .pd dd{font-size:.78rem}
  .pd .acts{flex-wrap:nowrap}.pd .acts .btn{flex:1;justify-content:center;padding:10px 12px;font-size:.95rem}
 }
+/* logo stands on its own; nav links + phone + wholesale sit in a separate glass bar */
+.side{background:none;border:0;border-radius:0;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;display:flex;flex-wrap:nowrap;align-items:center;gap:18px}
+.side.stuck{background:none;box-shadow:none}
+.side>.logo{flex:none;font-size:2.15rem;padding:5px 28px 3px;box-shadow:0 10px 26px rgba(90,30,70,.32)}
+.bar{flex:1;min-width:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;padding:10px 12px 10px 18px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.45);border-radius:99px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .3s,box-shadow .3s,border-color .3s}
+.bar nav{grid-column:2}.bar .hright{grid-column:3;justify-self:end}
+/* bar only as wide as its contents, sitting on the right: no empty space inside it */
+/* bar only as wide as its contents, centred in the window; logo stays on the left */
+@media(min-width:861px){
+ .side{display:grid!important;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);gap:18px}
+ .bar{grid-column:2;display:flex;gap:22px;padding:8px}
+ .side>.cta{grid-column:3;justify-self:end}
+}
+/* Wholesale button sits on its own in the right corner */
+.side>.cta{box-shadow:0 10px 26px rgba(90,30,70,.3);white-space:nowrap}
+.side.stuck>.cta{background:var(--pine);color:#fff}
+.side.stuck .bar{background:linear-gradient(90deg,#8e3a8c,#d6246e 55%,#f29a1f);border-color:transparent;box-shadow:0 12px 30px rgba(90,30,70,.3)}
+.tagline{margin-bottom:0}
+@media(min-width:861px){.side{display:flex}}
+.side nav a{white-space:nowrap}
+@media(max-width:1100px) and (min-width:861px){.bar{display:flex;justify-content:space-between;gap:10px;padding-left:10px}.side>.logo{font-size:1.7rem;padding:3px 18px 1px}.side nav{gap:0}.side nav a{padding:8px 11px;font-size:.92rem}.hright{gap:8px}.hright .phone span,.hright .phone{font-size:.9rem}}
+@media(max-width:860px){
+ .side{flex-wrap:wrap;gap:8px;border-radius:0;padding:0}
+ .side>.logo{font-size:1.5rem;padding:2px 18px 0}
+ /* phones: logo and buttons on the top row, menu links in their own glass bar below */
+ .bar{display:contents}
+ .side>.cta{margin-left:auto}
+ .side nav{order:3;flex:1 1 100%;padding:4px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.45);border-radius:99px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .3s,box-shadow .3s}
+ .side.stuck nav{background:linear-gradient(90deg,#8e3a8c,#d6246e 55%,#f29a1f);border-color:transparent;box-shadow:0 10px 24px rgba(90,30,70,.3)}
+ .side.stuck .phone{background:var(--pine);box-shadow:0 6px 16px rgba(90,30,70,.3)}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -503,15 +560,13 @@ html,body{overflow-x:clip}
 <div class="page">
 <header class="side">
 <a class="logo" href="#home" aria-label="Fruitifi home">fruit<span class="ldot">i</span>fi</a>
+<div class="bar">
 <nav aria-label="Main"><a href="#home" data-nav="home">Home</a><a href="#products" data-nav="products">Products</a><a href="#nutrition" data-nav="nutrition">Nutrition Values</a><a href="#contact" data-nav="contact">Contact us</a><span class="navpill" id="navpill" aria-hidden="true"></span></nav>
-<div class="hright">
-<a class="phone" href="tel:+94743790010"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>+94 74 379 0010</a>
-<a class="btn white cta" href="#contact">Wholesale &amp; OEM</a>
 </div>
+<a class="btn white cta" href="#contact">Wholesale &amp; OEM</a>
 </header>
 
 <p class="tagline"><b>Real fruit,</b> <span>chewy strips.</span></p>
-<hr class="rule">
 
 <div class="layout">
 
@@ -589,6 +644,16 @@ html,body{overflow-x:clip}
 <span class="badge2" style="--c:var(--tam)"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>Made in Sri Lanka<small>Ambalangoda</small></span></span>
 <span class="badge2" style="--c:var(--mango)"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><span>Private label<small>OEM facility</small></span></span>
 </div>
+</section>
+
+<section id="social">
+<div class="insta-head rv">
+<div><span class="eyebrow">Follow Fruitifi</span>
+<h2>Fresh from our kitchen</h2>
+<p class="sub">New flavours, recipes and behind-the-scenes from Ambalangoda.</p></div>
+<a class="btn" id="insta-btn" target="_blank" rel="noopener" hidden><svg style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> Follow on Instagram</a>
+</div>
+<div class="insta rv" id="insta"></div>
 </section>
 
 <section class="band">
@@ -682,10 +747,11 @@ html,body{overflow-x:clip}
 </section>
 
 <section>
-<span class="eyebrow">Watch</span>
-<h2>Videos</h2>
-<p class="sub">A short look at each flavour: what's inside, how it tastes and the pack sizes.</p>
-<div class="videos" id="videos"></div>
+<span class="eyebrow">Compare</span>
+<h2>Nutrition values at a glance</h2>
+<p class="sub">Typical values per 100g for all four flavours side by side.</p>
+<div class="cmpwrap"><table class="cmp nutcmp" id="nutcmp"></table></div>
+<p class="note" id="nutnote">Confirmed values for each flavour will appear here shortly. Until then, the nutrition facts panel on the back of every pack is the reference.</p>
 </section>
 
 <section>
@@ -751,6 +817,7 @@ html,body{overflow-x:clip}
 <a class="logo" href="#home" aria-label="Fruitifi home">fruit<span class="ldot">i</span>fi</a>
 <p>Natural fruit strips made from ten times concentrated fruit pulp in Ambalangoda, Sri Lanka.</p>
 <a class="btn" href="#contact">Wholesale &amp; OEM enquiry</a>
+<div class="socials" id="socials" aria-label="Fruitifi on social media"></div>
 </div>
 <nav class="fcol" aria-label="Footer">
 <h3>Explore</h3>
@@ -781,14 +848,10 @@ var F=[
 {k:"tamarind",sw:3,tg:5,col:"Dark brown",best:"Sweet-and-sour fans",bg:"radial-gradient(120% 120% at 85% 15%,#ffc46b 0%,#f29a1f 42%,#b85f00 100%)",h:"Sweet, tangy and rich.",n:"Tamarind",c:"#f29a1f",o:"#1b2a1f",
  d:"Dried tamarind captures the rich, sweet and tangy essence of the fruit. A dark, full flavour that tamarind lovers know well, with a chewy texture."}
 ];
-/* Videos: put a file path or URL in src (e.g. "videos/making.mp4") and an optional poster image. Empty src shows a placeholder. */
-var VIDEOS=[
-{t:"Mango: golden, sweet, chewy",src:"videos/mango.mp4",poster:"videos/mango-poster.jpg"},
-{t:"Wood apple: Sri Lanka's tangy treasure",src:"videos/woodapple.mp4",poster:"videos/woodapple-poster.jpg"},
-{t:"Pineapple: tropical sunshine",src:"videos/pineapple.mp4",poster:"videos/pineapple-poster.jpg"},
-{t:"Tamarind: sweet, tangy and rich",src:"videos/tamarind.mp4",poster:"videos/tamarind-poster.jpg"}
-];
 function img(k,side){return "assets/"+k+"-"+side+".webp"} // .jpg originals are kept in assets/ too
+/* phones get the 480px file, big screens the 1000px one; sizes = how wide the picture shows */
+function pic(k,side,sizes){var b="assets/"+k+"-"+side;return 'src="'+b+'.webp" srcset="'+b+'-480.webp 480w, '+b+'.webp 1000w" sizes="'+sizes+'" decoding="async"'}
+function thumb(k,side){return "assets/"+k+"-"+side+"-200.webp"}
 var root=document.documentElement,cur=0;
 var TITLES={home:"Fruitifi – Natural Fruit Strips from Sri Lanka",products:"Products – Fruitifi",nutrition:"Nutrition Values – Fruitifi",contact:"Contact us – Fruitifi"};
 function theme(i){root.style.setProperty("--accent",F[i].c);root.style.setProperty("--on",F[i].o)}
@@ -803,7 +866,7 @@ function toggle(el,box){ // front/back pack toggle
 /* ---------- hero slider ---------- */
 var slider=document.getElementById("slider"),track=document.getElementById("track"),tabs=document.getElementById("tabs");
 function words(t,start,step){return t.split(" ").map(function(w,i){return '<span class="w" aria-hidden="true" style="--d:'+(start+i*step).toFixed(2)+'s">'+w+'</span>'}).join(" ")}
-var DUR=6000,timer=null,paused=false;
+var DUR=13000,timer=null,paused=false;
 slider.style.setProperty("--dur",DUR+"ms");
 var ARROW='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 F.forEach(function(x,i){
@@ -813,8 +876,7 @@ F.forEach(function(x,i){
  '<div class="txt"><span class="kicker">100% Natural fruit strips</span><h2 aria-label="'+x.n+'">'+words(x.n,.15,.09)+'</h2><p class="hl" aria-label="'+x.h+'">'+words(x.h,.38,.06)+'</p><p class="ds">'+x.d+'</p>'+
  '<div class="ctas"><a class="hbtn solid" href="#products">Explore flavours '+ARROW+'</a><a class="hbtn ghost" href="#contact">Wholesale enquiry</a></div>'+
  '<ul class="chips"><li>20g · 75g pouches</li><li>10× fruit pulp</li><li>Made in Sri Lanka</li></ul></div>'+
- '<div class="pic"><span class="ring" aria-hidden="true"></span><div class="blob"><img src="'+img(x.k,"front")+'" alt="Fruitifi '+x.n.toLowerCase()+' fruit strips pouch"'+(i?' loading="lazy"':'')+'></div>'+
- '<span class="stamp" aria-hidden="true"><span><b>100%</b>Natural</span></span></div>';
+ '<div class="pic vid"><div class="blob"><video class="clip" src="videos/'+x.k+'.mp4" poster="videos/'+x.k+'-poster.jpg" muted playsinline preload="'+(i?'metadata':'auto')+'" aria-label="Fruitifi '+x.n.toLowerCase()+' fruit strips video" tabindex="-1"></video></div></div>';
  s.querySelector('a[href="#products"]').addEventListener("click",function(){cur=i});
  track.appendChild(s);
  var t=document.createElement("button");t.type="button";t.setAttribute("role","tab");t.setAttribute("aria-controls","slide-"+i);
@@ -828,6 +890,12 @@ function go(i){
  cur=(i+F.length)%F.length;
  slider.style.setProperty("--ox",dir+"%");
  var slides=track.querySelectorAll(".hs");
+ slides.forEach(function(sl,j){var v=sl.querySelector(".clip");if(!v)return;
+  if(j===cur){v.muted=true;v.preload="auto";try{v.currentTime=0}catch(e){}var pr=v.play();if(pr)pr.catch(function(){})}
+  else v.pause()
+  if(j===(cur+1)%F.length)v.preload="auto"});
+ [cur,(cur+1)%F.length].forEach(function(j){var im=slides[j]&&slides[j].querySelector("img[data-src]");if(!im)return; // load a slide's photo only when it is next
+  ["sizes","srcset","src"].forEach(function(a){im.setAttribute(a,im.getAttribute("data-"+a));im.removeAttribute("data-"+a)})});
  if(prev!==cur&&slides[prev]){slides.forEach(function(s){s.classList.remove("was")});slides[prev].classList.add("was");clearTimeout(wasT);wasT=setTimeout(function(){slides[prev].classList.remove("was")},1100)}
  var dark=F[cur].o!=="#ffffff";
  slider.classList.toggle("dark",dark);slider.style.setProperty("--ho",F[cur].o);theme(cur);
@@ -860,7 +928,7 @@ function sizeSwitch(box,out,initial){
 var grid=document.getElementById("grid");
 F.forEach(function(x,i){
  var p=document.createElement("article");p.className="prod";p.style.cssText="--c:"+x.c+";--o:"+x.o;
- p.innerHTML='<div class="top"><img class="front" src="'+img(x.k,"front")+'" alt="Fruitifi '+x.n.toLowerCase()+' fruit strips, front of pouch" loading="lazy"><img class="back" src="'+img(x.k,"back")+'" alt="Fruitifi '+x.n.toLowerCase()+' fruit strips, back of pouch" loading="lazy"></div>'+
+ p.innerHTML='<div class="top"><img class="front" '+pic(x.k,"front","(max-width:860px) 92vw, 560px")+' alt="Fruitifi '+x.n.toLowerCase()+' fruit strips, front of pouch" loading="lazy"><img class="back" '+pic(x.k,"back","(max-width:860px) 92vw, 560px")+' alt="Fruitifi '+x.n.toLowerCase()+' fruit strips, back of pouch" loading="lazy"></div>'+
  '<div class="body"><h3>'+x.n+'</h3><p class="kind">Natural fruit strips</p><p>'+x.d+'</p>'+
  '<div class="sizes" role="group" aria-label="Pack size"></div><p class="netwt"></p>'+
  '<div class="actions"><button class="btn" type="button">View details</button><a class="linkbtn" href="#contact">Enquire</a></div></div>';
@@ -880,7 +948,7 @@ function openPD(i,size){
  var main=document.getElementById("pd-main");main.src=img(x.k,"front");main.alt="Fruitifi "+x.n.toLowerCase()+" fruit strips, front of pouch";
  var th=document.getElementById("pd-thumbs");th.innerHTML="";
  [["front","Front of pack"],["back","Back of pack"]].forEach(function(v,j){var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",j===0);b.setAttribute("aria-label",v[1]);
-  b.innerHTML='<img src="'+img(x.k,v[0])+'" alt="">';b.addEventListener("click",function(){main.src=img(x.k,v[0]);main.alt="Fruitifi "+x.n.toLowerCase()+" fruit strips, "+v[1].toLowerCase();th.querySelectorAll("button").forEach(function(o){o.setAttribute("aria-pressed",o===b)})});th.appendChild(b)});
+  b.innerHTML='<img src="'+thumb(x.k,v[0])+'" alt="" decoding="async">';b.addEventListener("click",function(){main.src=img(x.k,v[0]);main.alt="Fruitifi "+x.n.toLowerCase()+" fruit strips, "+v[1].toLowerCase();th.querySelectorAll("button").forEach(function(o){o.setAttribute("aria-pressed",o===b)})});th.appendChild(b)});
  document.getElementById("pd-name").textContent=x.n;
  document.getElementById("pd-desc").textContent=x.d;
  document.getElementById("pd-meter").innerHTML='<span>Sweet</span><span class="bar">'+dots(x.sw)+'</span><span>Tangy</span><span class="bar">'+dots(x.tg)+'</span>';
@@ -897,7 +965,7 @@ document.querySelectorAll("[data-type]").forEach(function(a){a.addEventListener(
 /* flavour strip */
 var fs=document.getElementById("flavstrip");
 F.forEach(function(x,i){var b=document.createElement("button");b.type="button";b.className="fl";b.style.setProperty("--c",x.c);
- b.innerHTML='<span class="img"><img src="'+img(x.k,"front")+'" alt="" loading="lazy"></span>'+x.n+'<small>'+x.h+'</small>';
+ b.innerHTML='<span class="img"><img src="'+thumb(x.k,"front")+'" alt="" loading="lazy" decoding="async"></span>'+x.n+'<small>'+x.h+'</small>';
  b.addEventListener("click",function(){openPD(i)});fs.appendChild(b)});
 
 /* comparison table */
@@ -913,7 +981,13 @@ F.forEach(function(x,i){var b=document.createElement("button");b.type="button";b
 /* ---------- nutrition ----------
    Fill in the real per-100g values from the pack label, e.g. {energy:"209 kJ / 50 kcal",fat:"0.12 g",...}.
    While a flavour has no values, its card shows the back-of-pack photo with a "table coming soon" note. */
-var NUTRITION={mango:null,woodapple:null,pineapple:null,tamarind:null};
+/* values per 100g, copied from the nutrition facts panel on each pack */
+var NUTRITION={
+ mango:    {energy:"250 kJ / 60 kcal",    fat:"0.36 g",saturates:"0.00 g",carbs:"10 g",   sugars:"13.7 g",fibre:"8.0 g",protein:"0.63 g",salt:"0.0 g"},
+ woodapple:{energy:"518.8 kJ / 124 kcal", fat:"3.7 g", saturates:"0.5 g", carbs:"16.1 g", sugars:"0.0 g", fibre:"5.0 g",protein:"7.1 g", salt:"0.1 g"},
+ pineapple:{energy:"209 kJ / 50 kcal",    fat:"0.12 g",saturates:"0.0 g", carbs:"13.12 g",sugars:"9.85 g",fibre:"1.4 g",protein:"0.54 g",salt:"0.0 g"},
+ tamarind: {energy:"248 kJ / 60 kcal",    fat:"5.5 g", saturates:"0.0 g", carbs:"62.5 g", sugars:"38.8 g",fibre:"5.1 g",protein:"2.8 g", salt:"0.0 g"}
+};
 var NROWS=[["energy","Energy"],["fat","Fat"],["saturates","of which saturates"],["carbs","Carbohydrates"],["sugars","of which sugars"],["fibre","Fibre"],["protein","Protein"],["salt","Salt"]];
 var dlg=document.getElementById("zoom"),dimg=dlg.querySelector("img");
 dlg.addEventListener("click",function(e){if(e.target===dlg||e.target.closest(".x"))dlg.close()});
@@ -921,7 +995,7 @@ F.forEach(function(x){
  var v=NUTRITION[x.k],c=document.createElement("article");c.className="prod nut";c.style.cssText="--c:"+x.c+";--o:"+x.o;
  var table=v?'<table><caption>Per 100g</caption>'+NROWS.map(function(r){return '<tr'+(r[1].indexOf("of which")===0?' class="sub"':'')+'><th scope="row">'+r[1]+'</th><td>'+(v[r[0]]||"–")+'</td></tr>'}).join("")+'</table>'
   :'<p class="soon">The full nutrition table for this flavour is coming soon. Until then, see the facts panel on the back of the pack.</p>';
- c.innerHTML='<button class="top zoomer" type="button" aria-label="Enlarge back of '+x.n.toLowerCase()+' pack"><img src="'+img(x.k,"back")+'" alt="Back of the Fruitifi '+x.n.toLowerCase()+' pouch with nutrition facts" loading="lazy"><span class="zoomhint">Tap to enlarge</span></button>'+
+ c.innerHTML='<button class="top zoomer" type="button" aria-label="Enlarge back of '+x.n.toLowerCase()+' pack"><img '+pic(x.k,"back","(max-width:860px) 92vw, 420px")+' alt="Back of the Fruitifi '+x.n.toLowerCase()+' pouch with nutrition facts" loading="lazy"><span class="zoomhint">Tap to enlarge</span></button>'+
   '<div class="body"><h3>'+x.n+'</h3><p class="kind">Nutrition facts</p>'+table+'</div>';
  c.querySelector(".zoomer").addEventListener("click",function(){dimg.src=img(x.k,"back");dimg.alt="Back of the Fruitifi "+x.n.toLowerCase()+" pouch with nutrition facts";dlg.showModal()});
  document.getElementById("nutri").appendChild(c);
@@ -929,13 +1003,53 @@ F.forEach(function(x){
 
 /* ---------- videos ---------- */
 var VC=["#f2c500","#8e3a8c","#d6246e","#f29a1f"];
-VIDEOS.forEach(function(v,i){
- var fig=document.createElement("figure");fig.className="video";fig.style.setProperty("--c",VC[i%4]);
- if(v.src){var vid=document.createElement("video");vid.controls=true;vid.preload="none";vid.playsInline=true;vid.src=v.src;if(v.poster)vid.poster=v.poster;fig.appendChild(vid)}
- else{fig.innerHTML='<div class="ph"><div><i></i>Coming soon</div></div>'}
- var cap=document.createElement("figcaption");cap.textContent=v.t;fig.appendChild(cap);
- document.getElementById("videos").appendChild(fig);
-});
+/* nutrition comparison table: fills itself from NUTRITION above */
+(function(){
+ var t='<thead><tr><th scope="col"><span class="vh">Per 100g</span></th>'+F.map(function(x){return '<th scope="col" style="--c:'+x.c+'">'+x.n+'</th>'}).join("")+'</tr></thead><tbody>';
+ var rows=[["energy","Energy"]].concat(NROWS.filter(function(r){return r[0]!=="energy"}));
+ var any=false;
+ rows.forEach(function(r){t+='<tr'+(r[1].indexOf("of which")===0?' class="sub"':'')+'><th scope="row">'+r[1]+'</th>'+F.map(function(x){var v=NUTRITION[x.k]&&NUTRITION[x.k][r[0]];if(v)any=true;
+  return '<td style="--c:'+x.c+'">'+(v?v:'<span class="tbc">To be confirmed</span>')+'</td>'}).join("")+'</tr>'});
+ t+='<tr><th scope="row">Ingredients</th>'+F.map(function(x){return '<td style="--c:'+x.c+'">'+x.n+', sugar, citric acid, sulphur dioxide</td>'}).join("")+'</tr>';
+ t+='<tr><th scope="row">Pack sizes</th>'+F.map(function(x){return '<td style="--c:'+x.c+'">20g · 75g</td>'}).join("")+'</tr>';
+ document.getElementById("nutcmp").innerHTML=t+'</tbody>';
+ if(any)document.getElementById("nutnote").textContent="Typical values per 100g. Always check the pack for the latest information.";
+})();
+
+/* ---------- social media ----------
+   Paste each full profile link between the quotes, e.g. instagram:"https://www.instagram.com/yourpage/".
+   Empty ones are left out. Instagram posts: put up to 6 post links in POSTS to make the tiles open those posts;
+   the tiles use the pack photos as pictures. */
+var SOCIAL={
+ instagram:"",
+ facebook:"",
+ tiktok:"",
+ youtube:"",
+ whatsapp:"https://wa.me/94743790010"
+};
+var POSTS=["","","","","",""];
+var SICON={
+ instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>',
+ facebook:'<path d="M15 3h-2.5A4.5 4.5 0 008 7.5V10H5.5v4H8v7h4v-7h3l1-4h-4V7.5a1 1 0 011-1h2z"/>',
+ tiktok:'<path d="M14 3v11.5a3.5 3.5 0 11-3.5-3.5"/><path d="M14 3c.5 3 2.5 5 5.5 5.2"/>',
+ youtube:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/>',
+ whatsapp:'<path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1.1z"/><path d="M9 9.5c.5 2 2.5 4 4.5 4.5l1-1.2 1.8.8c-.2 1.2-1.2 1.9-2.3 1.7-3-.6-5.6-3.2-6.2-6.2-.2-1.1.5-2.1 1.7-2.3l.8 1.8z"/>'
+};
+var SNAME={instagram:"Instagram",facebook:"Facebook",tiktok:"TikTok",youtube:"YouTube",whatsapp:"WhatsApp"};
+(function(){
+ var box=document.getElementById("socials");
+ Object.keys(SOCIAL).forEach(function(k){if(!SOCIAL[k])return;var a=document.createElement("a");a.href=SOCIAL[k];a.target="_blank";a.rel="noopener";
+  a.setAttribute("aria-label","Fruitifi on "+SNAME[k]);a.title=SNAME[k];a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+SICON[k]+'</svg>';box.appendChild(a)});
+ var ig=SOCIAL.instagram,btn=document.getElementById("insta-btn");if(ig){btn.href=ig;btn.hidden=false}
+ var tiles=[["mango","front"],["woodapple","front"],["pineapple","front"],["tamarind","front"],["mango","back"],["pineapple","back"]];
+ var cols=["var(--mango)","var(--wood)","var(--pine)","var(--tam)","var(--mango)","var(--pine)"];
+ var grid=document.getElementById("insta");
+ tiles.forEach(function(t,i){var link=POSTS[i]||ig,el=document.createElement(link?"a":"span");
+  if(link){el.href=link;el.target="_blank";el.rel="noopener";el.setAttribute("aria-label","Open on Instagram")}else el.className="t";
+  el.style.setProperty("--c",cols[i]);
+  el.innerHTML='<img src="'+thumb(t[0],t[1]).replace("-200","-480")+'" alt="" loading="lazy" decoding="async">'+(link?'<svg viewBox="0 0 24 24" aria-hidden="true">'+SICON.instagram+'</svg>':'');
+  grid.appendChild(el)});
+})();
 
 /* ---------- routing + form ---------- */
 function route(){
