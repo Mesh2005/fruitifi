@@ -9,7 +9,7 @@
 <!-- Sharing preview (WhatsApp, Facebook...). After hosting, change these to full URLs, e.g. https://your-domain.com/assets/share.jpg -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fruitifi – Natural Fruit Strips from Sri Lanka">
-<meta property="og:description" content="Mango, wood apple, pineapple and tamarind fruit strips, made from ten times concentrated fruit pulp. Retail, wholesale and private label.">
+<meta property="og:description" content="Mango, wood apple, pineapple and tamarind fruit strips, made from ten times concentrated fruit pulp.">
 <meta property="og:image" content="assets/share.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -64,7 +64,6 @@ img{display:block;max-width:100%}
 .side nav a{color:#fff;text-decoration:none;padding:9px 16px;border-radius:99px;text-shadow:0 1px 8px rgba(80,20,60,.4);transition:background .2s}
 .side nav a:hover{background:rgba(255,255,255,.22)}
 .side nav a[aria-current="page"]{background:#fff;color:var(--ink);text-shadow:none;box-shadow:0 6px 16px rgba(90,30,70,.2)}
-.side .cta{padding:8px 20px}
 
 .panel{background:#fff;margin:40px 0 48px;border-radius:110px 28px 28px 28px;box-shadow:0 26px 64px rgba(90,30,70,.24);padding:56px 52px 64px;min-width:0;overflow:hidden}
 .panel>div>section+section{margin-top:72px}
@@ -111,8 +110,6 @@ img{display:block;max-width:100%}
 .hbtn:hover{transform:translateY(-2px)}
 .hbtn.solid{background:#fff;color:#1b2a1f;box-shadow:0 12px 26px rgba(0,0,0,.18)}
 .hbtn.solid svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.hbtn.ghost{border:2px solid currentColor;color:inherit}
-.hbtn.ghost:hover{background:rgba(255,255,255,.15)}
 .hs .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .hs .chips li{font:800 .82rem Nunito,sans-serif;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35)}
 .pic{position:relative;z-index:2;justify-self:center;width:min(100%,440px);aspect-ratio:1;opacity:0;transform:translateX(60px) scale(.9) rotate(4deg);transition:opacity .9s var(--ease) .1s,transform 1s var(--ease) .1s}
@@ -262,7 +259,6 @@ textarea{min-height:120px;resize:vertical}
  .side nav::-webkit-scrollbar{display:none}
  .side nav a{padding:6px 7px;white-space:nowrap}
  .phone{font-size:0;gap:0;width:40px;height:40px;justify-content:center;background:rgba(255,255,255,.22);border-radius:50%}
- .side .cta{font-size:.9rem;padding:7px 14px}
  .logo{font-size:1.5rem;padding:0 16px}
  .panel{margin:24px 0 36px;border-radius:64px 22px 22px 22px;padding:40px 20px 44px}
  .why,.videos,.grid4,.contact,.band{grid-template-columns:1fr}
@@ -406,12 +402,6 @@ textarea{min-height:120px;resize:vertical}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .note{color:var(--muted);font-size:.9rem;margin:14px 4px 0}
 .cmp .sw{display:inline-block;width:18px;height:18px;border-radius:6px;background:var(--c);vertical-align:-3px;margin-right:6px}
-/* 13. distributors */
-.dist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
-.dist div{border-radius:20px;padding:20px;background:color-mix(in srgb,var(--c) 12%,#fff);border-left:5px solid var(--c)}
-.dist b{display:block;font:800 1.15rem "Baloo 2",sans-serif;margin-bottom:2px}
-.dist span{color:var(--muted);font-size:.93rem}
-.dlrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 /* 15. map */
 .map{position:relative;margin-top:28px;border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:0 12px 30px rgba(27,42,31,.08);background:var(--soft)}
@@ -420,14 +410,14 @@ textarea{min-height:120px;resize:vertical}
 .map .mapcard b{display:block}
 .map .mapcard span{color:var(--muted);font-size:.9rem;display:block;margin-bottom:8px}
 .stockist{margin-top:28px}
-@media(max-width:980px){.steps,.enjoys,.dist{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}.pd .wrap{grid-template-columns:1fr}.pd .det{padding:26px 22px}}
+@media(max-width:980px){.steps,.enjoys{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}.pd .wrap{grid-template-columns:1fr}.pd .det{padding:26px 22px}}
 @media(max-width:860px){
  .marquee{margin:0 -20px 56px}
  .flavstrip{gap:10px;margin:-10px 0 48px}.fl{font-size:.9rem}.fl small{display:none}
  .wa{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}.wa .ic{width:54px;height:54px}.wa .lb{display:none}
  .map iframe{height:300px}.map .mapcard{position:static;max-width:none;border-radius:0;box-shadow:none}
 }
-@media(max-width:520px){.steps,.enjoys,.dist{grid-template-columns:1fr}.badge2{flex:1 1 100%}}
+@media(max-width:520px){.steps,.enjoys{grid-template-columns:1fr}.badge2{flex:1 1 100%}}
 /* ---------- social links + Instagram strip ---------- */
 .insta-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:22px}
 .insta-head .sub{margin:0}
@@ -504,7 +494,7 @@ html,body{overflow-x:clip}
  .pd dd{font-size:.78rem}
  .pd .acts{flex-wrap:nowrap}.pd .acts .btn{flex:1;justify-content:center;padding:10px 12px;font-size:.95rem}
 }
-/* logo stands on its own; nav links + phone + wholesale sit in a separate glass bar */
+/* logo stands on its own; nav links + phone sit in a separate glass bar */
 .side{background:none;border:0;border-radius:0;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;display:flex;flex-wrap:nowrap;align-items:center;gap:18px}
 .side.stuck{background:none;box-shadow:none}
 .side>.logo{flex:none;font-size:2.15rem;padding:5px 28px 3px;box-shadow:0 10px 26px rgba(90,30,70,.32)}
@@ -515,11 +505,7 @@ html,body{overflow-x:clip}
 @media(min-width:861px){
  .side{display:grid!important;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);gap:18px}
  .bar{grid-column:2;display:flex;gap:22px;padding:8px}
- .side>.cta{grid-column:3;justify-self:end}
 }
-/* Wholesale button sits on its own in the right corner */
-.side>.cta{box-shadow:0 10px 26px rgba(90,30,70,.3);white-space:nowrap}
-.side.stuck>.cta{background:var(--pine);color:#fff}
 .side.stuck .bar{background:linear-gradient(90deg,#8e3a8c,#d6246e 55%,#f29a1f);border-color:transparent;box-shadow:0 12px 30px rgba(90,30,70,.3)}
 .tagline{margin-bottom:0}
 @media(min-width:861px){.side{display:flex}}
@@ -530,7 +516,6 @@ html,body{overflow-x:clip}
  .side>.logo{font-size:1.5rem;padding:2px 18px 0}
  /* phones: logo and buttons on the top row, menu links in their own glass bar below */
  .bar{display:contents}
- .side>.cta{margin-left:auto}
  .side nav{order:3;flex:1 1 100%;padding:4px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.45);border-radius:99px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .3s,box-shadow .3s}
  .side.stuck nav{background:linear-gradient(90deg,#8e3a8c,#d6246e 55%,#f29a1f);border-color:transparent;box-shadow:0 10px 24px rgba(90,30,70,.3)}
  .side.stuck .phone{background:var(--pine);box-shadow:0 6px 16px rgba(90,30,70,.3)}
@@ -547,7 +532,6 @@ html,body{overflow-x:clip}
 .side.stuck .bar,.side.stuck nav{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.5)!important;box-shadow:0 8px 24px rgba(40,10,30,.12)!important;backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
 @media(min-width:861px){.side.stuck nav{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none;-webkit-backdrop-filter:none}}
 .side.stuck nav a:not([aria-current]){text-shadow:0 1px 3px rgba(40,10,30,.6),0 2px 12px rgba(40,10,30,.45)}
-.side.stuck>.cta{background:#fff!important;color:var(--ink)!important}
 /* page scrollbar: hidden until the mouse is over the page, then a slim fruit-coloured bar */
 html{scrollbar-width:thin;scrollbar-color:transparent transparent}
 html:hover{scrollbar-color:#6e1f6c rgba(255,255,255,.35)}
@@ -578,7 +562,6 @@ html:hover::-webkit-scrollbar-thumb{background-color:#6e1f6c}html:hover::-webkit
  .badge{background:linear-gradient(rgba(255,255,255,.84),rgba(255,255,255,.84)),var(--c)}
  .pd .gal{background:linear-gradient(rgba(255,255,255,.84),rgba(255,255,255,.84)),var(--c)}
  .cmp thead th{background:linear-gradient(rgba(255,255,255,.84),rgba(255,255,255,.84)),var(--c)}
- .dist div{background:linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,.88)),var(--c)}
  .insta a,.insta span.t{background:linear-gradient(rgba(255,255,255,.78),rgba(255,255,255,.78)),var(--c)}
  .insta a::after{background:linear-gradient(160deg,transparent 40%,rgba(0,0,0,.55))}
 }
@@ -600,8 +583,8 @@ html:hover::-webkit-scrollbar-thumb{background-color:#6e1f6c}html:hover::-webkit
 
 /* phones and tablets: finger-sized tap areas (about 44px) */
 @media(max-width:860px),(pointer:coarse){
- .side nav a,.side>.cta,.side-toggle button,.sizes button,.linkbtn,.hdots button,.fcol a:not(.logo):not(.btn),.actions .btn{min-height:44px}
- .side nav a,.side>.cta,.linkbtn,.fcol a:not(.logo):not(.btn){display:inline-flex;align-items:center}
+ .side nav a,.side-toggle button,.sizes button,.linkbtn,.hdots button,.fcol a:not(.logo):not(.btn),.actions .btn{min-height:44px}
+ .side nav a,.linkbtn,.fcol a:not(.logo):not(.btn){display:inline-flex;align-items:center}
  .side-toggle button,.sizes button{min-width:44px}
  .hdots button{align-content:center}
  .fcol{gap:0}.fcol h3{margin-bottom:6px}
@@ -628,7 +611,6 @@ html:hover::-webkit-scrollbar-thumb{background-color:#6e1f6c}html:hover::-webkit
  .side{flex-wrap:nowrap}
  .side>.logo{font-size:2rem}
  .side nav{order:0;flex:0 1 auto;width:auto;margin:0 auto}
- .side>.cta{margin-left:0;padding:7px 12px;font-size:.85rem}
 }
 
 /* laptops with a short screen: the whole slider, flavour buttons included, fits on the first screen */
@@ -680,7 +662,6 @@ html:hover::-webkit-scrollbar-thumb{background-color:#6e1f6c}html:hover::-webkit
 <div class="bar">
 <nav aria-label="Main"><a href="#home" data-nav="home">Home</a><a href="#products" data-nav="products">Products</a><a href="#nutrition" data-nav="nutrition">Nutrition Values</a><a href="#contact" data-nav="contact">Contact us</a><span class="navpill" id="navpill" aria-hidden="true"></span></nav>
 </div>
-<a class="btn white cta" href="#contact">Wholesale &amp; OEM</a>
 </header>
 
 <p class="tagline"><b>Real fruit,</b> <span>chewy strips.</span></p>
@@ -760,7 +741,6 @@ html:hover::-webkit-scrollbar-thumb{background-color:#6e1f6c}html:hover::-webkit
 <span class="badge2" style="--c:var(--wood)"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span>Registered company<small>PV 92711</small></span></span>
 <span class="badge2" style="--c:var(--pine)"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span>Since 2013<small>Sense Naturals (Pvt) Ltd</small></span></span>
 <span class="badge2" style="--c:var(--tam)"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>Made in Sri Lanka<small>Ambalangoda</small></span></span>
-<span class="badge2" style="--c:var(--mango)"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><span>Private label<small>OEM facility</small></span></span>
 </div>
 </section>
 
@@ -772,11 +752,6 @@ html:hover::-webkit-scrollbar-thumb{background-color:#6e1f6c}html:hover::-webkit
 <a class="btn" id="insta-btn" target="_blank" rel="noopener" hidden><svg style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> Follow on Instagram</a>
 </div>
 <div class="insta rv" id="insta"></div>
-</section>
-
-<section class="band">
-<div><h2>Your brand, our fruit strips</h2><p>We facilitate private labelling for your own brand identity, in 20g and 75g stand-up pouches.</p></div>
-<a class="btn white" href="#contact">Start an OEM enquiry</a>
 </section>
 </div>
 
@@ -810,26 +785,6 @@ html:hover::-webkit-scrollbar-thumb{background-color:#6e1f6c}html:hover::-webkit
 <h2>Find your flavour</h2>
 <p class="sub">How the four Fruitifi flavours compare at a glance.</p>
 <div class="cmpwrap"><table class="cmp" id="cmp"></table></div>
-</section>
-
-<section class="band">
-<div><h2>OEM facility</h2><p>We facilitate private labelling for your own brand identity. Tell us your flavours, pack sizes and volumes.</p></div>
-<a class="btn white" href="#contact">Start an OEM enquiry</a>
-</section>
-
-<section id="distributors">
-<span class="eyebrow">For distributors &amp; retailers</span>
-<h2>Stock Fruitifi in your store</h2>
-<p class="sub">Supermarkets, shops, distributors and exporters: we'd love to work with you.</p>
-<div class="dist">
-<div style="--c:var(--mango)"><b>20g &amp; 75g</b><span>Stand-up pouches in all four flavours.</span></div>
-<div style="--c:var(--wood)"><b>Minimum order</b><span>On request: tell us your volumes.</span></div>
-<div style="--c:var(--pine)"><b>Carton packing</b><span>Details shared with your quotation.</span></div>
-<div style="--c:var(--tam)"><b>Private label</b><span>Your brand on our fruit strips.</span></div>
-</div>
-<div class="dlrow">
-<a class="btn" href="#contact" data-type="Wholesale / distribution">Request a quotation</a>
-</div>
 </section>
 
 <section>
@@ -885,7 +840,7 @@ html:hover::-webkit-scrollbar-thumb{background-color:#6e1f6c}html:hover::-webkit
 <section>
 <span class="eyebrow">Get in touch</span>
 <h1>Contact us</h1>
-<p class="lead">Retail orders, wholesale, distribution or a private-label project? Send us a message or give our care line a call.</p>
+<p class="lead">Want to order, or have a question about our fruit strips? Send us a message or give our care line a call.</p>
 <div class="contact">
 <div class="cards">
 <div class="ccard" style="--c:var(--wood)"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><b>Sense Naturals (Pvt) Ltd</b><span>Near Rail Gate, Usmudulawa, Kuleegoda, Ambalangoda, Sri Lanka.<br>PV 92711 · Since 2013</span></div></div>
@@ -895,7 +850,7 @@ html:hover::-webkit-scrollbar-thumb{background-color:#6e1f6c}html:hover::-webkit
 <form id="enq">
 <label>Your name<input name="n" required autocomplete="name"></label>
 <label>Your email or phone<input name="c" required></label>
-<label>Enquiry type<select name="t"><option>Retail order</option><option>Wholesale / distribution</option><option>Private label (OEM)</option><option>Other</option></select></label>
+<label>Enquiry type<select name="t"><option>Retail order</option><option>Other</option></select></label>
 <label>Your message<textarea name="m" required placeholder="Which flavours, pack sizes and quantities are you interested in?"></textarea></label>
 <button class="btn" type="submit">Send on WhatsApp</button>
 <small style="color:var(--muted)">This opens WhatsApp with the message filled in.</small>
@@ -906,7 +861,7 @@ html:hover::-webkit-scrollbar-thumb{background-color:#6e1f6c}html:hover::-webkit
 <div class="mapcard"><b>Sense Naturals (Pvt) Ltd</b><span>Near Rail Gate, Usmudulawa, Kuleegoda, Ambalangoda</span><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Kuleegoda%2C+Ambalangoda%2C+Sri+Lanka" target="_blank" rel="noopener">Get directions</a></div>
 </div>
 <div class="band stockist">
-<div><h2>Where to buy</h2><p>Want Fruitifi in your shop, or looking for a store near you? Message us on WhatsApp and we'll point you to the nearest stockist.</p></div>
+<div><h2>Where to buy</h2><p>Looking for a store near you? Message us on WhatsApp and we'll point you to the nearest stockist.</p></div>
 <a class="btn white" href="https://wa.me/94743790010?text=Hi%20Fruitifi%2C%20where%20can%20I%20buy%20your%20fruit%20strips%3F" target="_blank" rel="noopener">Ask on WhatsApp</a>
 </div>
 </section>
@@ -934,12 +889,11 @@ html:hover::-webkit-scrollbar-thumb{background-color:#6e1f6c}html:hover::-webkit
 <div class="fcol brand">
 <a class="logo" href="#home" aria-label="Fruitifi home">fruit<span class="ldot">i</span>fi</a>
 <p>Natural fruit strips made from ten times concentrated fruit pulp in Ambalangoda, Sri Lanka.</p>
-<a class="btn" href="#contact">Wholesale &amp; OEM enquiry</a>
 <div class="socials" id="socials" aria-label="Fruitifi on social media"></div>
 </div>
 <nav class="fcol" aria-label="Footer">
 <h3>Explore</h3>
-<a href="#home">Home</a><a href="#products">Products</a><a href="#nutrition">Nutrition Values</a><a href="#contact">Contact us</a><a href="#contact">Private label (OEM)</a>
+<a href="#home">Home</a><a href="#products">Products</a><a href="#nutrition">Nutrition Values</a><a href="#contact">Contact us</a>
 </nav>
 <div class="fcol">
 <h3>Our flavours</h3>
@@ -997,7 +951,7 @@ F.forEach(function(x,i){
  s.setAttribute("role","tabpanel");s.setAttribute("aria-roledescription","slide");s.setAttribute("aria-label",(i+1)+" of "+F.length+": "+x.n);
  s.innerHTML='<span class="wm" aria-hidden="true">'+x.n+'</span>'+
  '<div class="txt"><span class="kicker">100% Natural fruit strips</span><h2 aria-label="'+x.n+'">'+words(x.n,.15,.09)+'</h2><p class="hl" aria-label="'+x.h+'">'+words(x.h,.38,.06)+'</p><p class="ds">'+x.d+'</p>'+
- '<div class="ctas"><a class="hbtn solid" href="#products">Explore flavours '+ARROW+'</a><a class="hbtn ghost" href="#contact">Wholesale enquiry</a></div>'+
+ '<div class="ctas"><a class="hbtn solid" href="#products">Explore flavours '+ARROW+'</a></div>'+
  '<ul class="chips"><li>20g · 75g pouches</li><li>10× fruit pulp</li><li>Made in Sri Lanka</li></ul></div>'+
  '<div class="pic"><span class="ring" aria-hidden="true"></span><div class="blob"><video class="clip" src="videos/'+x.k+'-round.mp4" data-poster="videos/'+x.k+'-round.jpg" muted playsinline preload="none" aria-label="Fruitifi '+x.n.toLowerCase()+' fruit strips video" tabindex="-1"></video></div>'+
  '<span class="stamp" aria-hidden="true"><span><b>100%</b>Natural</span></span></div>';
@@ -1092,7 +1046,6 @@ function openPD(i,size){
  pd.showModal();
 }
 function prefill(name,size){var f=document.getElementById("enq");if(!f.m.value)f.m.value="I'm interested in your "+name+" fruit strips ("+size+" pouch). ";}
-document.querySelectorAll("[data-type]").forEach(function(a){a.addEventListener("click",function(){document.getElementById("enq").t.value=a.dataset.type})});
 
 /* flavour strip */
 var fs=document.getElementById("flavstrip");
@@ -1222,7 +1175,7 @@ addEventListener("resize",movePill);if(document.fonts)document.fonts.ready.then(
 
 /* ---------- scroll reveal + counters ---------- */
 var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);if(e.target.dataset.count)count(e.target)}})},{threshold:.12,rootMargin:"0px 0px -30px 0px"}):null;
-if(io)document.querySelectorAll(".panel section:not(.hero)>:not(.why):not(.enjoys):not(.steps):not(.grid4):not(.features):not(.info):not(.dist):not(.stats):not(.badges):not(.contact):not(.videos):not(.cmpwrap), .card, .stat, .prod, .step, .enjoy, .fl, .features li, .info>div, .dist>div, .badge2, .video, .cmpwrap, .ccard, .contact form, .map").forEach(function(el){
+if(io)document.querySelectorAll(".panel section:not(.hero)>:not(.why):not(.enjoys):not(.steps):not(.grid4):not(.features):not(.info):not(.stats):not(.badges):not(.contact):not(.videos):not(.cmpwrap), .card, .stat, .prod, .step, .enjoy, .fl, .features li, .info>div, .badge2, .video, .cmpwrap, .ccard, .contact form, .map").forEach(function(el){
  el.classList.add("rv");var sib=Array.prototype.indexOf.call(el.parentNode.children,el);el.style.transitionDelay=(sib%4)*90+"ms";io.observe(el)});
 function count(el){var to=+el.dataset.count,from=+(el.dataset.from||0),suf=el.dataset.suffix||"",t0=null,D=1400;
  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
