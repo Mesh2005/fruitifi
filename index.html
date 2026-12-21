@@ -344,7 +344,7 @@ textarea{min-height:120px;resize:vertical}
 .sizes button{border:0;background:none;font:800 .85rem Nunito,sans-serif;padding:6px 16px;border-radius:99px;cursor:pointer;color:var(--muted)}
 .sizes button[aria-pressed="true"]{background:var(--c);color:var(--o)}
 .netwt{font-size:.9rem;color:var(--muted);margin:0 0 16px}
-.netwt b{color:var(--ink)}
+.netwt b{color:var(--ink)} .netwt .price{display:block;font:800 1.5rem/1.2 "Baloo 2",sans-serif;color:var(--ink)}
 .pd{border:0;padding:0;width:min(940px,94vw);max-height:94vh;border-radius:28px;box-shadow:0 40px 90px rgba(0,0,0,.35);overflow:auto;overscroll-behavior:contain}
 .pd::backdrop{background:rgba(22,37,27,.75);backdrop-filter:blur(4px)}
 .pd[open]{animation:pdin .45s var(--ease)}
@@ -897,8 +897,8 @@ html:hover::-webkit-scrollbar-thumb{background-color:#6e1f6c}html:hover::-webkit
 <label>Your email or phone<input name="c" required></label>
 <label>Enquiry type<select name="t"><option>Retail order</option><option>Wholesale / distribution</option><option>Private label (OEM)</option><option>Other</option></select></label>
 <label>Your message<textarea name="m" required placeholder="Which flavours, pack sizes and quantities are you interested in?"></textarea></label>
-<button class="btn" type="submit">Send by email</button>
-<small style="color:var(--muted)">This opens your email app with the message filled in.</small>
+<button class="btn" type="submit">Send on WhatsApp</button>
+<small style="color:var(--muted)">This opens WhatsApp with the message filled in.</small>
 </form>
 </div>
 <div class="map">
@@ -923,7 +923,7 @@ html:hover::-webkit-scrollbar-thumb{background-color:#6e1f6c}html:hover::-webkit
 <div class="meter" id="pd-meter"></div>
 <div class="sizerow"><div class="sizes" id="pd-sizes" role="group" aria-label="Pack size"></div><p class="netwt" id="pd-net"></p></div>
 <dl><div><dt>Ingredients</dt><dd id="pd-ing"></dd></div><div><dt>Storage</dt><dd>Airtight, cool and dry, away from heat and light.</dd></div><div><dt>Allergens</dt><dd>Packed where nuts (incl. peanuts), seeds, cereals, soya and gluten are handled.</dd></div></dl>
-<div class="acts"><a class="btn" href="#contact" id="pd-enq">Enquire now</a><a class="btn alt" id="pd-wa" target="_blank" rel="noopener">WhatsApp us</a></div>
+<div class="acts"><a class="btn" id="pd-wa" target="_blank" rel="noopener">WhatsApp us</a></div>
 </div></div></dialog>
 
 <dialog class="zoom" id="zoom" aria-label="Pack close-up"><button class="x" type="button" aria-label="Close">&times;</button><img src="" alt=""></dialog>
@@ -1049,11 +1049,11 @@ slider.addEventListener("pointerup",function(e){if(sx===null)return;var dx=e.cli
 slider.addEventListener("pointercancel",function(){sx=null});
 
 /* ---------- products grid (with size switch + detail pop-up) ---------- */
-var NET={"20g":"Net wt. <b>20g</b> (0.71 oz) stand-up pouch","75g":"Net wt. <b>75g</b> (2.64 oz) stand-up pouch"};
-function sizeSwitch(box,out,initial){
+var PRICE={"20g":"LKR 250","75g":"LKR 940"};var NET={"20g":"Net wt. <b>20g</b> (0.71 oz) stand-up pouch","75g":"Net wt. <b>75g</b> (2.64 oz) stand-up pouch"};
+function netHtml(z){return '<span class="price">'+PRICE[z]+'</span>'+NET[z]}function sizeSwitch(box,out,initial){
  ["20g","75g"].forEach(function(z){var b=document.createElement("button");b.type="button";b.textContent=z;b.setAttribute("aria-pressed",z===initial);
-  b.addEventListener("click",function(){box.querySelectorAll("button").forEach(function(o){o.setAttribute("aria-pressed",o===b)});out.innerHTML=NET[z];box.dataset.size=z});box.appendChild(b)});
- box.dataset.size=initial;out.innerHTML=NET[initial];
+  b.addEventListener("click",function(){box.querySelectorAll("button").forEach(function(o){o.setAttribute("aria-pressed",o===b)});out.innerHTML=netHtml(z);box.dataset.size=z});box.appendChild(b)});
+ box.dataset.size=initial;out.innerHTML=netHtml(initial);
 }
 var grid=document.getElementById("grid");
 F.forEach(function(x,i){
@@ -1086,10 +1086,9 @@ function openPD(i,size){
  document.getElementById("pd-desc").textContent=x.d;
  document.getElementById("pd-meter").innerHTML='<span>Sweet</span><span class="bar">'+dots(x.sw)+'</span><span>Tangy</span><span class="bar">'+dots(x.tg)+'</span>';
  var sz=document.getElementById("pd-sizes");sz.innerHTML="";sizeSwitch(sz,document.getElementById("pd-net"),size||"75g");
- function wa(){document.getElementById("pd-wa").href="https://wa.me/94743790010?text="+encodeURIComponent("Hi Fruitifi, I'm interested in your "+x.n+" fruit strips ("+sz.dataset.size+").")}
+ function wa(){document.getElementById("pd-wa").href="https://wa.me/94743790010?text="+encodeURIComponent("Hi Fruitifi, I'm interested in your "+x.n+" fruit strips ("+sz.dataset.size+", "+PRICE[sz.dataset.size]+").")}
  wa();sz.addEventListener("click",wa);
  document.getElementById("pd-ing").textContent=x.n+", sugar, citric acid, sulphur dioxide.";
- document.getElementById("pd-enq").onclick=function(){prefill(x.n,sz.dataset.size);pd.close()};
  pd.showModal();
 }
 function prefill(name,size){var f=document.getElementById("enq");if(!f.m.value)f.m.value="I'm interested in your "+name+" fruit strips ("+size+" pouch). ";}
@@ -1104,7 +1103,7 @@ F.forEach(function(x,i){var b=document.createElement("button");b.type="button";b
 /* comparison table */
 (function(){var t='<thead><tr><th scope="col"><span class="sr">Flavour</span></th>'+F.map(function(x){return '<th scope="col" style="--c:'+x.c+'">'+x.n+'</th>'}).join("")+'</tr></thead><tbody>';
  var rows=[["Sweetness",function(x){return '<span class="dots" aria-label="'+x.sw+' of 5">'+dots(x.sw)+'</span>'}],["Tanginess",function(x){return '<span class="dots" aria-label="'+x.tg+' of 5">'+dots(x.tg)+'</span>'}],
-  ["Colour",function(x){return '<span class="sw"></span>'+x.col}],["Best for",function(x){return x.best}],["Pack sizes",function(){return "20g · 75g"}],
+  ["Colour",function(x){return '<span class="sw"></span>'+x.col}],["Best for",function(x){return x.best}],["Pack sizes",function(){return "20g · 75g"}],["Price",function(){return "20g: "+PRICE["20g"]+"<br>75g: "+PRICE["75g"]}],
   ['<span class="sr">Details</span>',function(x,i){return '<button class="linkbtn" type="button" data-pd="'+i+'">View details</button>'}]];
  rows.forEach(function(r){t+='<tr><th scope="row">'+r[0]+'</th>'+F.map(function(x,i){return '<td style="--c:'+x.c+'">'+r[1](x,i)+'</td>'}).join("")+'</tr>'});
  var el=document.getElementById("cmp");el.innerHTML=t+'</tbody>';
@@ -1200,8 +1199,8 @@ function stick(){hdr.classList.toggle("stuck",window.scrollY>40)}
 window.addEventListener("scroll",stick,{passive:true});stick();
 document.getElementById("enq").addEventListener("submit",function(e){
  e.preventDefault();var f=e.target;
- var body="Name: "+f.n.value+"\nContact: "+f.c.value+"\nEnquiry type: "+f.t.value+"\n\n"+f.m.value;
- location.href="mailto:sensenaturals@gmail.com?subject="+encodeURIComponent("Fruitifi "+f.t.value.toLowerCase()+" enquiry from "+f.n.value)+"&body="+encodeURIComponent(body);
+ var text="Hi Fruitifi, I have an enquiry.\n\nName: "+f.n.value+"\nContact: "+f.c.value+"\nEnquiry type: "+f.t.value+"\n\n"+f.m.value;
+ window.open("https://wa.me/94743790010?text="+encodeURIComponent(text),"_blank","noopener");
 });
 /* ---------- scroll progress bar ---------- */
 var prog=document.getElementById("progress");
