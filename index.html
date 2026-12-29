@@ -1003,7 +1003,7 @@ slider.addEventListener("pointerup",function(e){if(sx===null)return;var dx=e.cli
 slider.addEventListener("pointercancel",function(){sx=null});
 
 /* ---------- products grid (with size switch + detail pop-up) ---------- */
-var PRICE={"20g":"LKR 250","75g":"LKR 940"};var NET={"20g":"Net wt. <b>20g</b> (0.71 oz) stand-up pouch","75g":"Net wt. <b>75g</b> (2.64 oz) stand-up pouch"};
+var PRICE={"20g":"LKR 250","75g":"LKR 910"};var NET={"20g":"Net wt. <b>20g</b> (0.71 oz) stand-up pouch","75g":"Net wt. <b>75g</b> (2.64 oz) stand-up pouch"};
 function netHtml(z){return '<span class="price">'+PRICE[z]+'</span>'+NET[z]}function sizeSwitch(box,out,initial){
  ["20g","75g"].forEach(function(z){var b=document.createElement("button");b.type="button";b.textContent=z;b.setAttribute("aria-pressed",z===initial);
   b.addEventListener("click",function(){box.querySelectorAll("button").forEach(function(o){o.setAttribute("aria-pressed",o===b)});out.innerHTML=netHtml(z);box.dataset.size=z});box.appendChild(b)});
